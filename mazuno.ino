@@ -200,8 +200,7 @@ void beep(int d = 1) {
 }
 
 void drawHeader() {
-  //  u8g2.setFont(u8g2_font_unifont_t_symbols);
-  u8g2.setFont(u8g2_font_8x13_t_symbols);
+  u8g2.setFont(u8g2_font_6x12_t_symbols);
   u8g2.drawGlyph(8, MENU_HEIGHT, SNOWMAN);
   u8g2.drawGlyph(64, MENU_HEIGHT, STAR);
   u8g2.drawGlyph(94, MENU_HEIGHT, HEART);
@@ -274,10 +273,10 @@ void calcScore() {
 
       do {
         drawHeader();
-        u8g2.setFont(u8g2_font_8x13_t_symbols);
+        u8g2.setFont(u8g2_font_6x12_t_symbols);
         u8g2.setCursor(16, MENU_HEIGHT + 30);
         u8g2.print(F("Total score:"));
-        u8g2.setFont(u8g2_font_ncenB14_tr);
+        u8g2.setFont(u8g2_font_6x12_t_symbols);
         u8g2.setCursor(50, MENU_HEIGHT + 60);
         u8g2.print(total_score.score);
         u8g2.setCursor(30, MENU_HEIGHT + 90);
@@ -315,7 +314,7 @@ void showScoreBoard(byte pos) {
   u8g2.clearBuffer();
   u8g2.firstPage();
   do {
-    u8g2.setFont(u8g2_font_ncenB14_tr);
+    u8g2.setFont(u8g2_font_6x12_t_symbols);
     u8g2.setCursor(10, 30);
     u8g2.print(F("Score Board"));
 
@@ -357,13 +356,13 @@ void drawStartLevel() {
   u8g2.clearBuffer();
   u8g2.firstPage();
   do {
-    u8g2.setFont(u8g2_font_ncenB14_tr);
+    u8g2.setFont(u8g2_font_6x12_t_symbols);
     u8g2.setCursor(30, 30);
     u8g2.print(F("Level: "));
     u8g2.print(total_score.level + 1);
 
     if (total_score.score > 0) {
-      u8g2.setFont(u8g2_font_7x13_t_symbols);
+      u8g2.setFont(u8g2_font_6x12_t_symbols);
       u8g2.setCursor(4, 60);
       u8g2.print(F("Total score: "));
       u8g2.print(total_score.score);
@@ -384,16 +383,16 @@ void gameOver() {
   u8g2.firstPage();
   do {
     u8g2.setFontPosCenter();
-    u8g2.setFont(u8g2_font_ncenB14_tr);
+    u8g2.setFont(u8g2_font_6x12_t_symbols);
     u8g2.setCursor(30, 30);
     u8g2.print(F("Game"));
     u8g2.setCursor(34, 60);
     u8g2.print(F("Over!"));
-    u8g2.setFont(u8g2_font_8x13_t_symbols);
+    u8g2.setFont(u8g2_font_6x12_t_symbols);
     u8g2.setCursor(30, 80);
     u8g2.print(F("Level: "));
     u8g2.print(total_score.level);
-    u8g2.setFont(u8g2_font_7x13_t_symbols);
+    u8g2.setFont(u8g2_font_6x12_t_symbols);
     u8g2.setCursor(3, 100);
     u8g2.print(F("Total score: "));
     u8g2.print(total_score.score);
