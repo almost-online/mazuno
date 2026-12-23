@@ -1,16 +1,23 @@
 # mazuno
-Arduino uno random maze game
-- random maze generator
-- two kind of bonuces
-  - :star: - need to pick up them all to unlock an exit
-  - :hearts: - increate a step count by 3 
-- [ ] exit when all :star: are collect
-- :snowman: (step count) - limit of steps
+Arduino Uno maze game with a procedurally generated maze.
 
-# using 
-- U8G2 library for SH1107 I2C display 128X128
-- 2 position xy joystic
-- buzzer
+- Random maze generation for each level
+- 15x13 maze on a 128x128 SH1107 I2C display
+- 100-step limit for every level
+- Collectible items:
+  - :star: - collect every star to unlock the exit
+  - :heart: - add 4 steps
+- Level and total-score calculation
+- Top-five score board shown after game over
+- Sound effects that can be enabled or disabled
+- Analog joystick or 5-button digital control
+
+The middle joystick button (or the M button in digital mode) toggles sound. Direction buttons support immediate movement, debounce filtering, and auto-repeat when held.
+
+# Using
+- U8g2 library for SH1107 I2C display 128x128
+- A 2-axis XY joystick, or a 5-button digital control module
+- Piezo buzzer
 
   
 
@@ -23,29 +30,49 @@ Arduino uno random maze game
 
 
 
-# wires
+# Wires
 
-display |  | UNO   
---- | --- | --- 
-SDA | <--> | A4   
+Display |  | UNO
+--- | --- | ---
+SDA | <--> | A4
 SCL | <--> | A5
 GND | <--> | GND
-VCC | <--> | VCC
+VCC | <--> | 5V
 
 
 
-Joystic | | UNO   
---- | --- | --- 
+Analog joystick | | UNO
+--- | --- | ---
 VRY | <--> | A0
-VRX | <--> | A1     
-VCC | <--> | VCC
+VRX | <--> | A1
+SW | <--> | Optional digital pin for sound toggle
+VCC | <--> | 5V
+GND | <--> | GND
+
+Digital 5-button module (default) | | UNO
+--- | --- | ---
+F / Up | <--> | D3
+B / Down | <--> | D4
+L / Left | <--> | D5
+R / Right | <--> | D6
+M / Middle | <--> | D7
+VCC | <--> | 5V
 GND | <--> | GND
 
 
-Buzzer | | UNO  
---- | --- | --- 
+Buzzer | | UNO
+--- | --- | ---
 GND | <--> | GND
 VCC | <--> | D2
+
+To switch input modes, change `INPUT_MODE` near the top of `mazuno.ino`:
+
+```cpp
+#define INPUT_MODE INPUT_DIGITAL
+// #define INPUT_MODE INPUT_ANALOG
+```
+
+Analog pins, thresholds, joystick orientation, and the optional sound button can be configured with the constants in the input section. Digital control uses `INPUT_PULLUP`, so each button is read as pressed when it is connected to GND.
 
 
 
